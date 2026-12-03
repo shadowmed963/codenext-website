@@ -1,3 +1,11 @@
+# Static site styled with Tailwind CSS (no framework).
+# `build:worker` compiles Tailwind into assets/styles.css, then
+# scripts/prepare-dist.js copies the public pages and assets into dist/
+# (code.html is also published as index.html).
 [build]
-command = "npm run build:worker"
-publish = "dist"
+  command = "npm run build:worker"
+  publish = "dist"
+
+[build.environment]
+  # wrangler (devDependency) requires Node >= 22.12
+  NODE_VERSION = "22"
