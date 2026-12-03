@@ -4,9 +4,14 @@
   "version": "1.0.0",
   "scripts": {
     "build": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --minify",
+    "build:worker": "npm run build && node scripts/prepare-dist.js",
     "preview": "python -m http.server 8080 --bind 127.0.0.1"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "tailwindcss": "3.4.17",
+    "wrangler": "4.170.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }
